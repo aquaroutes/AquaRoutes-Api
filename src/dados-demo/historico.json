@@ -1,0 +1,7 @@
+{
+  "codigoAmostra": "AQT-20261207-P03-001",
+  "eventos": [
+    { "dataHora": "2026-12-07T09:30:00", "usuario": "Ana", "acao": "Coleta registrada" },
+    { "dataHora": "2026-12-07T15:10:00", "usuario": "Ana", "acao": "Resultado de pH informado", "campo": "ph", "valorAnterior": null, "valorNovo": 7.1 }
+  ]
+}
