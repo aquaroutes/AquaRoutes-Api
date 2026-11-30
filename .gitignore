@@ -1,8 +1,6 @@
-# .gitignore — criar na raiz do projeto
-# Dependências — geradas pelo npm install
 node_modules/
-# Variáveis de ambiente — podem conter senhas
+
 .env
 .env.local
-# Logs
+
 *.log

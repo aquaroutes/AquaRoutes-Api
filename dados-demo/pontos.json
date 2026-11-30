@@ -1,0 +1,11 @@
+[
+  {
+    "id": "P03",
+    "nome": "Reservatório Exemplo 03 (DEMONSTRATIVO)",
+    "latitude": -12.9714,
+    "longitude": -38.5014,
+    "tipoAgua": "tratada",
+    "referencia": "Portão azul ao lado da praça",
+    "status": "pendente"
+  }
+]
