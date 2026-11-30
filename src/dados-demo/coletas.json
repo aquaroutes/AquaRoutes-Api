@@ -1,11 +1,12 @@
-{
-  "id": "c-0007",
-  "codigoAmostra": "AQT-20261207-P03-001",
-  "pontoId": "P03",
-  "dataHora": "2026-12-07T09:30:00",
-  "responsavel": "Ana",
-  "tipoAgua": "tratada",
-  "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
-  "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 },
-  "sincronizada": true
-}
+[
+  {
+    "idCelular": "b1c2d3e4-0000-4000-8000-000000000001",
+    "codigoAmostra": "AQR-20261207-P03-001",
+    "pontoId": "P03",
+    "dataHora": "2026-12-07T09:30:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
+    "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 }
+  }
+]

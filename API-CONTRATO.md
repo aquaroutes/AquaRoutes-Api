@@ -1,0 +1,286 @@
+# API-CONTRATO: AquaRoutes
+
+Versão 0.1
+
+Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
+
+---
+
+## Como ler cada rota
+
+- **Precisa de token:** quando está escrito "sim", a requisição precisa enviar o cabeçalho `Authorization: Bearer <token>`. O token é recebido no login (`POST /api/auth/login`). Sem ele, o servidor recusa a requisição.
+
+- **Perfil gestor:** quando está escrito "perfil gestor", só o gestor pode usar a rota. Se um funcionário tentar, o servidor recusa, mesmo estando logado.
+
+---
+
+## Saúde
+
+### GET /api/saude
+
+- **Precisa de token:** não
+- **Envia:** nada
+- **Recebe:** confirmação de que o servidor está no ar
+
+```json
+{ "ok": true }
+```
+
+---
+
+## Login
+
+### POST /api/auth/login
+
+- **Precisa de token:** não
+- **Envia:**
+
+```json
+{ "email": "ana@AquaRoutes.demo", "senha": "senha-de-teste" }
+```
+
+- **Recebe:**
+
+```json
+{
+  "token": "eyJhbGciOi...",
+  "usuario": { "id": "U01", "nome": "Ana", "perfil": "funcionario" }
+}
+```
+
+---
+
+## Pontos
+
+### GET /api/pontos
+
+- **Precisa de token:** sim
+- **Envia:** nada
+- **Recebe:** lista de pontos
+
+```json
+[
+  {
+    "id": "P03",
+    "nome": "Reservatório Exemplo 03 (DEMONSTRATIVO)",
+    "latitude": -12.9714,
+    "longitude": -38.5014,
+    "tipoAgua": "tratada",
+    "referencia": "Portão azul ao lado da praça",
+    "status": "pendente"
+  }
+]
+```
+
+### GET /api/pontos/:id
+
+- **Precisa de token:** sim
+- **Envia:** `id` do ponto na URL (ex.: `P03`)
+- **Recebe:** um ponto, no mesmo formato acima
+
+### POST /api/pontos
+
+- **Precisa de token:** sim
+- **Envia:**
+
+```json
+{
+  "nome": "Novo ponto",
+  "tipoAgua": "tratada",
+  "latitude": -12.98,
+  "longitude": -38.50,
+  "referencia": "Ao lado da escola"
+}
+```
+- **Recebe:** o ponto criado, com `id` gerado pelo servidor, no mesmo formato de GET /api/pontos/:id
+
+### GET /api/pontos/:id/coletas
+
+- **Precisa de token:** sim
+- **Envia:** `id` do ponto na URL (ex.: `P03`)
+- **Recebe:** lista das coletas desse ponto, no mesmo formato de coleta descrito abaixo
+
+---
+
+## Coletas
+
+### POST /api/coletas
+
+- **Precisa de token:** sim
+- **Envia:**
+
+```json
+{
+  "idCelular": "b1c2d3e4-0000-4000-8000-000000000002",
+  "codigoAmostra": "AQR-20261207-P03-002",
+  "pontoId": "P03",
+  "dataHora": "2026-12-07T10:15:00",
+  "tipoAgua": "tratada",
+  "observacoes": "",
+  "resultados": { "cloroResidual": 1.0, "ph": 7.0, "turbidez": 0.5, "temperatura": 25 }
+}
+```
+
+- **Recebe:** a coleta criada, no formato abaixo. O `responsavel` é preenchido pelo servidor a partir do usuário logado, por isso não é enviado.
+
+```json
+{
+  "idCelular": "b1c2d3e4-0000-4000-8000-000000000002",
+  "codigoAmostra": "AQR-20261207-P03-002",
+  "pontoId": "P03",
+  "dataHora": "2026-12-07T10:15:00",
+  "responsavel": "Ana",
+  "tipoAgua": "tratada",
+  "observacoes": "",
+  "resultados": { "cloroResidual": 1.0, "ph": 7.0, "turbidez": 0.5, "temperatura": 25 }
+}
+```
+
+---
+
+## Amostras e histórico
+
+### GET /api/amostras/:codigo
+
+- **Precisa de token:** sim
+- **Envia:** `codigo` da amostra na URL (ex.: `AQR-20261207-P03-001`)
+- **Recebe:** a ficha da amostra, no formato de coleta descrito acima
+
+### GET /api/amostras/:codigo/historico
+
+- **Precisa de token:** sim
+- **Envia:** `codigo` da amostra na URL (ex.: `AQR-20261207-P03-001`)
+- **Recebe:** a linha do tempo da amostra
+
+```json
+{
+  "codigoAmostra": "AQR-20261207-P03-001",
+  "eventos": [
+    { "dataHora": "2026-12-07T09:30:00", "usuario": "Ana", "acao": "Coleta registrada" },
+    {
+      "dataHora": "2026-12-07T15:10:00",
+      "usuario": "Ana",
+      "acao": "Resultado de pH informado",
+      "campo": "ph",
+      "valorAnterior": null,
+      "valorNovo": 7.1
+    }
+  ]
+}
+```
+
+---
+
+## Sincronização offline
+
+### POST /api/sincronizar
+
+- **Precisa de token:** sim
+- **Envia:** lista de coletas feitas offline no celular, no mesmo formato de POST /api/coletas
+
+```json
+{
+  "coletas": [
+    {
+      "idCelular": "b1c2d3e4-0000-4000-8000-000000000004",
+      "codigoAmostra": "AQR-20261207-P03-003",
+      "pontoId": "P03",
+      "dataHora": "2026-12-07T11:00:00",
+      "tipoAgua": "tratada",
+      "observacoes": "",
+      "resultados": { "cloroResidual": 0.9, "ph": 7.2, "turbidez": 0.4, "temperatura": 24 }
+    }
+  ]
+}
+```
+
+- **Recebe:** o resultado de cada coleta enviada
+
+```json
+{
+  "aceitas": ["b1c2d3e4-0000-4000-8000-000000000004"],
+  "ignoradas": [],
+  "recusadas": [
+    { "idCelular": "b1c2d3e4-0000-4000-8000-000000000003", "motivo": "PONTO_NAO_EXISTE" }
+  ]
+}
+```
+
+- **Regras:**
+  - `aceitas`: coletas gravadas agora.
+  - `ignoradas`: coletas que já existiam (mesmo `idCelular`). Não são duplicadas.
+  - `recusadas`: coletas com problema, com o motivo.
+
+---
+
+## Painel do gestor
+
+### GET /api/painel/indicadores
+
+- **Precisa de token:** sim, perfil gestor
+- **Envia:** nada
+- **Recebe:**
+
+```json
+{
+  "realizadas": 14,
+  "pendentes": 3,
+  "pontosAtivos": 10,
+  "porDia": [
+    { "data": "2026-12-07", "realizadas": 2, "pendentes": 1 }
+  ],
+  "pendencias": [
+    { "pontoId": "P03", "nome": "Reservatório Exemplo 03 (DEMONSTRATIVO)", "diasSemColeta": 6 }
+  ]
+}
+```
+
+---
+
+## Mensagens de erro
+
+Qualquer erro, em qualquer rota, devolve o mesmo formato:
+
+```json
+{ "codigo": "NOME_DO_ERRO", "erro": "mensagem para mostrar na tela" }
+```
+
+- **codigo:** nome fixo, usado pelo front-end para decidir o que fazer.
+- **erro:** mensagem em português, pronta para mostrar para o usuário final.
+
+### Erros de entrada (400)
+
+| Código | Quando acontece | Mensagem |
+|--------|-----------------|----------|
+| `CAMPO_OBRIGATORIO` | Campo obrigatório ausente ou vazio | "Preencha o campo {campo}." |
+| `VALOR_INVALIDO` | Campo com tipo ou formato errado (ex.: data inválida, latitude fora de -90 a 90) | "O campo {campo} está inválido." |
+| `CORPO_INVALIDO` | JSON malformado na requisição | "Não foi possível ler os dados enviados." |
+| `LISTA_AUSENTE` | Sincronização sem a lista `coletas` | "A lista de coletas não foi enviada." |
+
+### Erros de login e permissão (401 e 403)
+
+| Código | HTTP | Quando acontece | Mensagem |
+|--------|------|-----------------|----------|
+| `TOKEN_AUSENTE` | 401 | Rota com "Precisa de token" sem o cabeçalho `Authorization` | "Faça login para continuar." |
+| `TOKEN_INVALIDO` | 401 | Token malformado, adulterado ou expirado | "Sessão expirada. Entre novamente." |
+| `CREDENCIAIS_INVALIDAS` | 401 | E-mail ou senha incorretos no login | "E-mail ou senha incorretos." |
+| `PERMISSAO_NEGADA` | 403 | Usuário logado, mas o perfil não pode usar a rota (ex.: funcionário no painel) | "Você não tem permissão para esta ação." |
+
+### Erros de não encontrado (404)
+
+| Código | Quando acontece | Mensagem |
+|--------|-----------------|----------|
+| `ROTA_NAO_EXISTE` | Endereço que não existe na API | "Rota não encontrada." |
+| `PONTO_NAO_EXISTE` | Ponto informado (ex.: `P99`) não está cadastrado | "O ponto informado não existe." |
+| `COLETA_NAO_EXISTE` | Coleta não encontrada | "Coleta não encontrada." |
+| `AMOSTRA_NAO_EXISTE` | Código de amostra não encontrado | "Amostra não encontrada." |
+
+### Erro interno (500)
+
+| Código | Quando acontece | Mensagem |
+|--------|-----------------|----------|
+| `ERRO_INTERNO` | Falha inesperada no servidor | "Algo deu errado. Tente novamente." |
+
+**Observação:** na sincronização, as coletas recusadas aparecem na lista `recusadas`, com o campo `motivo` usando os mesmos códigos desta tabela (ex.: `PONTO_NAO_EXISTE`). Não há erro HTTP para cada coleta individual.
+
+**Detalhes técnicos:** o servidor registra o erro completo no terminal, para quem desenvolve. A tela recebe apenas o `codigo` e a `erro`.
