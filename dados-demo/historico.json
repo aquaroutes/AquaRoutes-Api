@@ -1,7 +1,332 @@
-{
-  "codigoAmostra": "AQR-20261207-P03-001",
-  "eventos": [
-    { "dataHora": "2026-12-07T09:30:00", "usuario": "Ana", "acao": "Coleta registrada" },
-    { "dataHora": "2026-12-07T15:10:00", "usuario": "Ana", "acao": "Resultado de pH informado", "campo": "ph", "valorAnterior": null, "valorNovo": 7.1 }
-  ]
-}
+[
+  {
+    "id": 1,
+    // "codigoAmostra": "AQR-20261129-P06-001",
+    "dataHora": "2026-11-29T08:30:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 2,
+    // "codigoAmostra": "AQR-20261201-P09-001",
+    "dataHora": "2026-12-01T09:10:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 3,
+    // "codigoAmostra": "AQR-20261202-P06-001",
+    "dataHora": "2026-12-02T08:40:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 4,    
+    // "codigoAmostra": "AQR-20261202-P06-001",
+    "dataHora": "2026-12-02T10:00:00",
+    "usuarioId": "2",
+    "acao": "Resultado de cloro corrigido",
+    "campo": "cloroResidual",
+    "valorAnterior": "0.8",
+    "valorNovo": "0.9"
+  },
+  {
+    "id": 5,
+    // "codigoAmostra": "AQR-20261203-P01-001",
+    "dataHora": "2026-12-03T09:00:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 6,
+    // "codigoAmostra": "AQR-20261203-P02-001",
+    "dataHora": "2026-12-03T09:45:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 7,
+    // "codigoAmostra": "AQR-20261203-P04-001",
+    "dataHora": "2026-12-03T10:30:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 8,
+    // "codigoAmostra": "AQR-20261203-P04-001",
+    "dataHora": "2026-12-03T11:15:00",
+    "usuarioId": "2",
+    "acao": "Resultado de pH corrigido",
+    "campo": "ph",
+    "valorAnterior": "6.7",
+    "valorNovo": "6.8"
+  },
+  {
+    "id": 9,
+    // "codigoAmostra": "AQR-20261204-P05-001",
+    "dataHora": "2026-12-04T08:50:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 10,
+    // "codigoAmostra": "AQR-20261204-P07-001",
+    "dataHora": "2026-12-04T09:40:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 11,
+    // "codigoAmostra": "AQR-20261204-P08-001",
+    "dataHora": "2026-12-04T10:25:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 12,
+    // "codigoAmostra": "AQR-20261205-P01-001",
+    "dataHora": "2026-12-05T11:00:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 13,
+    // "codigoAmostra": "AQR-20261205-P10-001",
+    "dataHora": "2026-12-05T09:15:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 14,
+    // "codigoAmostra": "AQR-20261205-P11-001",
+    "dataHora": "2026-12-05T10:05:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  { 
+    "id": 15,
+    // "codigoAmostra": "AQR-20261206-P02-001",
+    "dataHora": "2026-12-06T08:45:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 16,
+    // "codigoAmostra": "AQR-20261206-P02-001",
+    "dataHora": "2026-12-06T10:10:00",
+    "usuarioId": "1",
+    "acao": "Observação corrigida",
+    "campo": "observacoes",
+    "valorAnterior": "Coleta normal",
+    "valorNovo": "Coleta normal (DEMONSTRATIVO)"
+  },
+  {
+    "id": 17,
+    // "codigoAmostra": "AQR-20261206-P04-001",
+    "dataHora": "2026-12-06T09:30:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 18,
+    // "codigoAmostra": "AQR-20261206-P05-001",
+    "dataHora": "2026-12-06T10:20:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 19,
+    // "codigoAmostra": "AQR-20261207-P01-001",
+    "dataHora": "2026-12-07T10:15:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 20,
+    // "codigoAmostra": "AQR-20261207-P01-001",
+    "dataHora": "2026-12-07T11:00:00",
+    "usuarioId": "1",
+    "acao": "Amostra enviada ao laboratório",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 21,
+    // "codigoAmostra": "AQR-20261207-P03-001",
+    "dataHora": "2026-12-07T09:30:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 22,
+    // "codigoAmostra": "AQR-20261207-P03-001",
+    "dataHora": "2026-12-07T15:10:00",
+    "usuarioId": "1",
+    "acao": "Resultado de pH informado",
+    "campo": "ph",
+    "valorAnterior": null,
+    "valorNovo": "7.1"
+  },
+  {
+    "id": 23,
+    // "codigoAmostra": "AQR-20261207-P03-001",
+    "dataHora": "2026-12-07T16:45:00",
+    "usuarioId": "1",
+    "acao": "Observação corrigida",
+    "campo": "observacoes",
+    "valorAnterior": "Coleta normal",
+    "valorNovo": "Coleta normal (DEMONSTRATIVO)"
+  },
+  {
+    "id": 24,
+    // "codigoAmostra": "AQR-20261207-P04-001",
+    "dataHora": "2026-12-07T11:00:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 25,
+    // "codigoAmostra": "AQR-20261207-P04-001",
+    "dataHora": "2026-12-07T12:00:00",
+    "usuarioId": "2",
+    "acao": "Resultado de turbidez informado",
+    "campo": "turbidez",
+    "valorAnterior": null,
+    "valorNovo": "4.9"
+  },
+  {
+    "id": 26,
+    // "codigoAmostra": "AQR-20261207-P04-001",
+    "dataHora": "2026-12-07T12:05:00",
+    "usuarioId": "3",
+    "acao": "Alerta de turbidez alta registrado",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 27,
+    // "codigoAmostra": "AQR-20261207-P05-001",
+    "dataHora": "2026-12-07T14:20:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 28,
+    // "codigoAmostra": "AQR-20261207-P07-001",
+    "dataHora": "2026-12-07T11:40:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 29,
+    // "codigoAmostra": "AQR-20261207-P08-001",
+    "dataHora": "2026-12-07T12:20:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 30,
+    // "codigoAmostra": "AQR-20261207-P10-001",
+    "dataHora": "2026-12-07T13:10:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 31,
+    // "codigoAmostra": "AQR-20261207-P11-001",
+    "dataHora": "2026-12-07T14:50:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 32,
+    // "codigoAmostra": "AQR-20261208-P01-001",
+    "dataHora": "2026-12-08T09:40:00",
+    "usuarioId": "2",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  },
+  {
+    "id": 33,
+    // "codigoAmostra": "AQR-20261208-P02-001",
+    "dataHora": "2026-12-08T09:00:00",
+    "usuarioId": "1",
+    "acao": "Coleta registrada",
+    "campo": null,
+    "valorAnterior": null,
+    "valorNovo": null
+  }
+]
