@@ -7,6 +7,10 @@
     "responsavel": "Ana",
     "tipoAgua": "tratada",
     "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
-    "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 }
+    "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 },
+    "municipioLocalidade": "",
+    "sistemaAbastecimento": "",
+    "setorAbastecimento": "",
+    "endereco": ""
   }
 ]
