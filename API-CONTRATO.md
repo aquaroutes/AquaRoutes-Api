@@ -1,16 +1,23 @@
 # API-CONTRATO: AquaRoutes
 
-Versão 0.1
+Versão 0.2
 
 Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
+
+---
+
+## Histórico de versões
+
+- **0.2**: ajustes para bater com os dados de demonstração (`dados-demo/`): ids de usuário numéricos, e-mail em minúsculas, campos extras em pontos (`codigoPonto`, `tipoReservatorio`, `idColeta`) e em coletas (localização do abastecimento), além da lista oficial de status de ponto.
+- **0.1**: primeira versão do contrato.
 
 ---
 
 ## Como ler cada rota
 
 - **Precisa de token:** quando está escrito "sim", a requisição precisa enviar o cabeçalho `Authorization: Bearer <token>`. O token é recebido no login (`POST /api/auth/login`). Sem ele, o servidor recusa a requisição.
-
 - **Perfil gestor:** quando está escrito "perfil gestor", só o gestor pode usar a rota. Se um funcionário tentar, o servidor recusa, mesmo estando logado.
+- **Campos opcionais:** campos marcados com "(opcional)" podem vir como `null` ou não vir na requisição.
 
 ---
 
@@ -36,7 +43,7 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 - **Envia:**
 
 ```json
-{ "email": "ana@AquaRoutes.demo", "senha": "senha-de-teste" }
+{ "email": "ana@aquaroutes.demo", "senha": "senha-de-teste" }
 ```
 
 - **Recebe:**
@@ -44,39 +51,53 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 ```json
 {
   "token": "eyJhbGciOi...",
-  "usuario": { "id": "U01", "nome": "Ana", "perfil": "funcionario" }
+  "usuario": { "id": "1", "nome": "Ana", "perfil": "funcionario" }
 }
 ```
+
+- **Valores de `perfil`:** `funcionario` ou `gestor`.
 
 ---
 
 ## Pontos
 
+Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
+
+### Formato de um ponto
+
+```json
+{
+  "id": "3",
+  "codigoPonto": "P03",
+  "nome": "Rio Apodi",
+  "tipoReservatorio": "Rio",
+  "latitude": -4.992896,
+  "longitude": -37.128732,
+  "tipoAgua": "bruta",
+  "referencia": "Ao lado da igreja",
+  "status": "pendente",
+  "idColeta": null
+}
+```
+
+- **id:** identificador interno do ponto (texto).
+- **codigoPonto:** código curto do ponto (ex.: `P03`). Pode vir vazio (`""`) enquanto não for definido.
+- **tipoReservatorio:** texto livre com o tipo do local (ex.: `Rio`, `Acude`, `Escola`, `Poco`, `Reservatorio`).
+- **tipoAgua:** `tratada`, `bruta` ou `poco`.
+- **status:** `pendente`, `visitado_hoje` ou `atrasado`.
+- **idColeta:** id da última coleta feita nesse ponto, ou `null` se ainda não houve coleta.
+
 ### GET /api/pontos
 
 - **Precisa de token:** sim
 - **Envia:** nada
-- **Recebe:** lista de pontos
-
-```json
-[
-  {
-    "id": "P03",
-    "nome": "Reservatório Exemplo 03 (DEMONSTRATIVO)",
-    "latitude": -12.9714,
-    "longitude": -38.5014,
-    "tipoAgua": "tratada",
-    "referencia": "Portão azul ao lado da praça",
-    "status": "pendente"
-  }
-]
-```
+- **Recebe:** lista de pontos, no formato acima
 
 ### GET /api/pontos/:id
 
 - **Precisa de token:** sim
-- **Envia:** `id` do ponto na URL (ex.: `P03`)
-- **Recebe:** um ponto, no mesmo formato acima
+- **Envia:** `id` do ponto na URL (ex.: `3`)
+- **Recebe:** um ponto, no formato acima
 
 ### POST /api/pontos
 
@@ -86,23 +107,51 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 ```json
 {
   "nome": "Novo ponto",
+  "tipoReservatorio": "Escola",
   "tipoAgua": "tratada",
   "latitude": -12.98,
   "longitude": -38.50,
   "referencia": "Ao lado da escola"
 }
 ```
-- **Recebe:** o ponto criado, com `id` gerado pelo servidor, no mesmo formato de GET /api/pontos/:id
+
+- **Recebe:** o ponto criado, com `id` gerado pelo servidor, no formato de ponto acima (`status` começa como `pendente`).
 
 ### GET /api/pontos/:id/coletas
 
 - **Precisa de token:** sim
-- **Envia:** `id` do ponto na URL (ex.: `P03`)
-- **Recebe:** lista das coletas desse ponto, no mesmo formato de coleta descrito abaixo
+- **Envia:** `id` do ponto na URL (ex.: `3`)
+- **Recebe:** lista das coletas desse ponto, no formato de coleta descrito abaixo
 
 ---
 
 ## Coletas
+
+### Formato de uma coleta
+
+```json
+{
+  "id": 1,
+  "idCelular": "b1c2d3e4-0000-4000-8000-000000000001",
+  "codigoAmostra": "AQR-20261207-P03-001",
+  "pontoId": "P03",
+  "dataHora": "2026-12-07T09:30:00",
+  "responsavel": "Ana",
+  "tipoAgua": "tratada",
+  "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
+  "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 },
+  "municipioLocalidade": "RN",
+  "sistemaAbastecimento": null,
+  "setorAbastecimento": null,
+  "endereco": null
+}
+```
+
+- **id:** identificador interno da coleta, gerado pelo servidor (ausente na requisição de criação).
+- **pontoId:** `codigoPonto` do ponto onde a coleta foi feita (ex.: `P03`).
+- **codigoAmostra:** código gerado no formato `AQR-AAAAMMDD-PXX-NNN`.
+- **responsavel:** nome do usuário logado, preenchido pelo servidor.
+- **municipioLocalidade, sistemaAbastecimento, setorAbastecimento, endereco** (opcional): dados de localização do abastecimento. Podem vir `null`.
 
 ### POST /api/coletas
 
@@ -112,7 +161,6 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 ```json
 {
   "idCelular": "b1c2d3e4-0000-4000-8000-000000000002",
-  "codigoAmostra": "AQR-20261207-P03-002",
   "pontoId": "P03",
   "dataHora": "2026-12-07T10:15:00",
   "tipoAgua": "tratada",
@@ -121,20 +169,7 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 }
 ```
 
-- **Recebe:** a coleta criada, no formato abaixo. O `responsavel` é preenchido pelo servidor a partir do usuário logado, por isso não é enviado.
-
-```json
-{
-  "idCelular": "b1c2d3e4-0000-4000-8000-000000000002",
-  "codigoAmostra": "AQR-20261207-P03-002",
-  "pontoId": "P03",
-  "dataHora": "2026-12-07T10:15:00",
-  "responsavel": "Ana",
-  "tipoAgua": "tratada",
-  "observacoes": "",
-  "resultados": { "cloroResidual": 1.0, "ph": 7.0, "turbidez": 0.5, "temperatura": 25 }
-}
-```
+- **Recebe:** a coleta criada, no formato acima. O `responsavel` é preenchido pelo servidor a partir do usuário logado, por isso não é enviado. O `codigoAmostra` é gerado pelo servidor.
 
 ---
 
@@ -156,18 +191,13 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 {
   "codigoAmostra": "AQR-20261207-P03-001",
   "eventos": [
-    { "dataHora": "2026-12-07T09:30:00", "usuario": "Ana", "acao": "Coleta registrada" },
-    {
-      "dataHora": "2026-12-07T15:10:00",
-      "usuario": "Ana",
-      "acao": "Resultado de pH informado",
-      "campo": "ph",
-      "valorAnterior": null,
-      "valorNovo": 7.1
-    }
+    { "dataHora": "2026-12-07T09:30:00", "usuario": "Ana", "acao": "Coleta registrada", "campo": null, "valorAnterior": null, "valorNovo": null },
+    { "dataHora": "2026-12-07T15:10:00", "usuario": "Ana", "acao": "Resultado de pH informado", "campo": "ph", "valorAnterior": null, "valorNovo": 7.1 }
   ]
 }
 ```
+
+- **usuario:** nome de quem fez a ação (o servidor converte `usuarioId` para nome).
 
 ---
 
@@ -183,7 +213,6 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
   "coletas": [
     {
       "idCelular": "b1c2d3e4-0000-4000-8000-000000000004",
-      "codigoAmostra": "AQR-20261207-P03-003",
       "pontoId": "P03",
       "dataHora": "2026-12-07T11:00:00",
       "tipoAgua": "tratada",
@@ -209,7 +238,8 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 - **Regras:**
   - `aceitas`: coletas gravadas agora.
   - `ignoradas`: coletas que já existiam (mesmo `idCelular`). Não são duplicadas.
-  - `recusadas`: coletas com problema, com o motivo.
+  - `recusadas`: coletas com problema, com o motivo (usa os mesmos códigos do catálogo de erros).
+- **Erro de lista:** se `coletas` não for enviada, responde `LISTA_AUSENTE` (400).
 
 ---
 
@@ -284,3 +314,5 @@ Qualquer erro, em qualquer rota, devolve o mesmo formato:
 **Observação:** na sincronização, as coletas recusadas aparecem na lista `recusadas`, com o campo `motivo` usando os mesmos códigos desta tabela (ex.: `PONTO_NAO_EXISTE`). Não há erro HTTP para cada coleta individual.
 
 **Detalhes técnicos:** o servidor registra o erro completo no terminal, para quem desenvolve. A tela recebe apenas o `codigo` e a `erro`.
+
+
