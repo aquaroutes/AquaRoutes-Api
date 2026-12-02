@@ -1,5 +1,6 @@
 [
   {
+    "id": 1,
     "idCelular": "b1c2d3e4-0000-4000-8000-000000000001",
     "codigoAmostra": "AQR-20261207-P03-001",
     "pontoId": "P03",
@@ -8,9 +9,9 @@
     "tipoAgua": "tratada",
     "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
     "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 },
-    "municipioLocalidade": "",
-    "sistemaAbastecimento": "",
-    "setorAbastecimento": "",
-    "endereco": ""
+    "municipioLocalidade": "RN",
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
   }
 ]

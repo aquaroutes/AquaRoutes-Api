@@ -9,7 +9,7 @@
     "tipoAgua": "tratada",
     "referencia": "Portao verde em frente a padaria",
     "status": "visitado_hoje",
-    "idColeta": ,
+    "idColeta": 1
   },
   {
     "id": "2",
@@ -21,19 +21,19 @@
     "tipoAgua": "tratada",
     "referencia": "Ao lado do posto de saude",
     "status": "visitado_hoje",
-    "idColeta": 
+    "idColeta": 1
   },
-  // {
-  //   "id": "3",
-  //   "nome": "Rio do Fogo",
-  //   "tipoReservatorio": "Lago" , 
-  //   "latitude": -5.394285,
-  //   "longitude": -35.442212,
-  //   "tipoAgua": "tratada",
-  //   "referencia": "Ao lado da igreja",
-  //   "status": "pendente",
-  //   "idColeta":
-  // },
+  {
+    "id": "3",
+    "nome": "Rio Apodi",
+    "tipoReservatorio": "Rio" , 
+    "latitude": -4.992896,
+    "longitude": -37.128732,
+    "tipoAgua": "bruta",
+    "referencia": "Ao lado da igreja",
+    "status": "pendente",
+    "idColeta": null
+  },
   {
     "id": "4",
     "nome": "Rio Piranhas",
@@ -54,83 +54,83 @@
     "tipoAgua": "tratada",
     "referencia": "Esquina da avenida principal",
     "status": "pendente",
-    "idColeta": 
+    "idColeta": null
   },
-  // {
-  //   "id": "6",
-  //   "nome": "Barragem Tabatinga",
-  //   "tipoReservatorio": "Lago",
-  //   "latitude": -5.952519,
-  //   "longitude": -35.417575,
-  //   "tipoAgua": "tratada",
-  //   "referencia": "Caixa d'agua no alto do morro",
-  //   "status": "atrasado",
-  //   "idColeta": 
-  // },
-  // {
-  //   "id": "7",
-  //   "nome": "Lagoa Bom Jesus",
-  //   "tipoReservatorio": "Lagoa", 
-  //   "latitude": -6.000952,
-  //   "longitude": -35.547181,
-  //   "tipoAgua": "bruta",
-  //   "referencia": "Perto da ponte de madeira",
-  //   "status": "pendente",
-  //   "idColeta": 
-  // },
-  // {
-  //   "id": "8",
-  //   "nome": "Lagoa Grande",
-  //   "tipoReservatorio": "Lago",
-  //   "latitude": -5.425663,
-  //   "longitude": -35.361557,
-  //   "tipoAgua": "tratada",
-  //   "referencia": "Em frente a igreja",
-  //   "status": "pendente",
-  //   "idColeta": 
-  // },
-  // {
-  //   "id": "9",
-  //   "nome": "Lagoa Vermelha",
-  //   "tipoReservatorio": "Lagoa",
-  //   "latitude": -5.432008,
-  //   "longitude": -35.349707,
-  //   "tipoAgua": "tratada",
-  //   "referencia": "Portao cinza, rua sem saida",
-  //   "status": "atrasado",
-  //   "idColeta": 
-  // },
-  // {
-  //   "id": "10",
-  //   "nome": "Lagoa do Amor",
-  //   "tipoReservatorio": "Lagoa", 
-  //   "latitude": -5.396082,
-  //   "longitude": -35.389819,
-  //   "tipoAgua": "poco",
-  //   "referencia": "Terreno ao lado do mercado",
-  //   "status": "pendente",
-  //   "idColeta": 
-  // },
-  // {
-  //   "id": "11",
-  //   "nome": "Lagoa da Cotia",
-  //   "tipoReservatorio": "Lagoa", 
-  //   "latitude": -5.376384,
-  //   "longitude": -35.381555,
-  //   "tipoAgua": "tratada",
-  //   "referencia": "Entrada da vila",
-  //   "status": "pendente",
-  //   "idColeta": 
-  // },
-  // {
-  //   "id": "12",
-  //   "nome": "Lagoa do Coracao",
-  //   "tipoReservatorio": "Lagoa", 
-  //   "latitude": -5.529896,
-  //   "longitude": -35.292496,
-  //   "tipoAgua": "tratada",
-  //   "referencia": "Ao lado da quadra esportiva",
-  //   "status": "pendente",
-  //   "idColeta": 
-  // }
+  {
+    "id": "6",
+    "nome": "Escola Amiguinhos de Jesus",
+    "tipoReservatorio": "Escola",
+    "latitude": -4.985408,
+    "longitude": -37.153042,
+    "tipoAgua": "tratada",
+    "referencia": "Caixa d'agua no alto do morro",
+    "status": "visitado_hoje",
+    "idColeta": 1
+  },
+  {
+    "id": "7",
+    "nome": "Escola Municipal Sagrado Coração de Jesus",
+    "tipoReservatorio": "Escola", 
+    "latitude": -4.983966,
+    "longitude": -37.151753,
+    "tipoAgua": "tratada",
+    "referencia": "Perto da ponte de madeira",
+    "status": "pendente",
+    "idColeta": null
+  },
+  {
+    "id": "8",
+    "nome": "Escola Municipal Alcinda Pinheiro Costa",
+    "tipoReservatorio": "Escola",
+    "latitude": -4.952829,
+    "longitude": -37.147966,
+    "tipoAgua": "tratada",
+    "referencia": "Em frente a igreja",
+    "status": "pendente",
+    "idColeta": null
+  },
+  {
+    "id": "9",
+    "nome": "Escola Municipal Professora Geralda Cruz",
+    "tipoReservatorio": "Escola",
+    "latitude": -4.954750,
+    "longitude": -37.129518,
+    "tipoAgua": "tratada",
+    "referencia": "Portao cinza, rua sem saida",
+    "status": "atrasado",
+    "idColeta": null
+  },
+  {
+    "id": "10",
+    "nome": "Escola Estadual Nestor Lima",
+    "tipoReservatorio": "Escola", 
+    "latitude": -5.811731,
+    "longitude": -35.212016,
+    "tipoAgua": "poco",
+    "referencia": "Terreno ao lado do mercado",
+    "status": "pendente",
+    "idColeta": null
+  },
+  {
+    "id": "11",
+    "nome": "Escola Estadual Myriam Coeli",
+    "tipoReservatorio": "Escola", 
+    "latitude": -5.736278,
+    "longitude": -35.265424,
+    "tipoAgua": "tratada",
+    "referencia": "Entrada da vila",
+    "status": "pendente",
+    "idColeta": null
+  },
+  {
+    "id": "12",
+    "nome": "Escola Estadual Prof Maria Nalva Xavier Albuquerque",
+    "tipoReservatorio": "Escola", 
+    "latitude": -5.727128,
+    "longitude": -35.246090,
+    "tipoAgua": "tratada",
+    "referencia": "Ao lado da quadra esportiva",
+    "status": "pendente",
+    "idColeta": null
+  }
 ]
