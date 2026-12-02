@@ -6,7 +6,7 @@
     "tipoReservatorio": "Rio",
     "latitude": -12.965,
     "longitude": -38.51,
-    "tipoAgua": "tratada",
+    "tipoAgua": "poco",
     "referencia": "Portao verde em frente a padaria",
     "status": "visitado_hoje",
     "idColeta": 1
@@ -18,7 +18,7 @@
     "tipoReservatorio": "Reservatorio",
     "latitude": -5.637117,
     "longitude": -35.660687,
-    "tipoAgua": "tratada",
+    "tipoAgua": "poco",
     "referencia": "Ao lado do posto de saude",
     "status": "visitado_hoje",
     "idColeta": 1
@@ -40,7 +40,7 @@
     "tipoReservatorio": "Rio", 
     "latitude": -5.721610,
     "longitude": -36.907307,
-    "tipoAgua": "poco",
+    "tipoAgua": "bruta",
     "referencia": "Fundo da escola municipal",
     "status": "pendente",
     "idColeta": null
@@ -106,7 +106,7 @@
     "tipoReservatorio": "Escola", 
     "latitude": -5.811731,
     "longitude": -35.212016,
-    "tipoAgua": "poco",
+    "tipoAgua": "tratada",
     "referencia": "Terreno ao lado do mercado",
     "status": "pendente",
     "idColeta": null
