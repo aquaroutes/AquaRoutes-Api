@@ -1,23 +1,23 @@
 [
   {
-    "id": "1",
+    "id": 1,
     "nome": "Ana",
     "email": "ana@aquaroutes.demo",
-    "senha_hash": "ana123",
+    "senha": "ana123",
     "perfil": "funcionario"
   },
   {
-    "id": "2",
+    "id": 2,
     "nome": "Carlos",
     "email": "carlos@aquaroutes.demo",
-    "senha_hash": "carlos123",
+    "senha": "carlos123",
     "perfil": "funcionario"
   },
   {
-    "id": "3",
+    "id": 3,
     "nome": "Marina",
     "email": "marina@aquaroutes.demo",
-    "senha_hash": "marina123",
+    "senha": "marina123",
     "perfil": "gestor"
   }
 ]

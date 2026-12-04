@@ -3,12 +3,12 @@
     "id": "1",
     "codigoPonto": "P01",
     "nome": "Poco branco",
-    "tipoReservatorio": "Reservatorio",
+    "tipoReservatorio": null,
     "tipoAgua": "poco",
     "latitude": -5.637117,
     "longitude": -35.660687,
-    "referencia": "Ao lado do posto de saude",
-    "status": "visitado_hoje"
+    "referencia": "ponto de captação próximo à unidade de saúde.",
+    "status": "pendente"
   },
   {
     "id": "2",
@@ -18,8 +18,8 @@
     "tipoAgua": "bruta",
     "latitude": -4.992896,
     "longitude": -37.128732,
-    "referencia": "Ao lado da igreja",
-    "status": "pendente"
+    "referencia": "ponto de coleta de água bruta.",
+    "status": "atrasado"
   },
   {
     "id": "3",
@@ -29,7 +29,7 @@
     "tipoAgua": "bruta",
     "latitude": -5.72161,
     "longitude": -36.907307,
-    "referencia": "Fundo da escola municipal",
+    "referencia": "ponto de coleta de água bruta.",
     "status": "pendente"
   },
   {
@@ -40,7 +40,7 @@
     "tipoAgua": "tratada",
     "latitude": -6.0704437,
     "longitude": -35.4671907,
-    "referencia": "Esquina da avenida principal",
+    "referencia": "Açude de Micarlo, comunidade de Pitombeira.",
     "status": "pendente"
   },
   {
@@ -52,7 +52,7 @@
     "latitude": -4.985408,
     "longitude": -37.153042,
     "referencia": "Caixa d'agua no alto do morro",
-    "status": "visitado_hoje"
+    "status": "pendente"
   },
   {
     "id": "6",
@@ -63,7 +63,7 @@
     "latitude": -4.983966,
     "longitude": -37.151753,
     "referencia": "Perto da ponte de madeira",
-    "status": "pendente"
+    "status": "atrasado"
   },
   {
     "id": "7",
@@ -73,7 +73,7 @@
     "tipoAgua": "tratada",
     "latitude": -4.952829,
     "longitude": -37.147966,
-    "referencia": "Em frente a igreja",
+    "referencia": "Comunidade de Barra, zona rural de Grossos.",
     "status": "pendente"
   },
   {
@@ -95,7 +95,7 @@
     "tipoAgua": "tratada",
     "latitude": -5.811731,
     "longitude": -35.212016,
-    "referencia": "Terreno ao lado do mercado",
+    "referencia": "Em frente à praça da comunidade.",
     "status": "pendente"
   },
   {

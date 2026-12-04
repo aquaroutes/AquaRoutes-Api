@@ -1,15 +1,475 @@
 [
   {
-    "id": 1,
-    "idCelular": "b1c2d3e4-0000-4000-8000-000000000001",
-    "codigoAmostra": "AQR-20261207-P03-001",
-    "pontoId": "P03",
-    "dataHora": "2026-12-07T09:30:00",
+    "idCelular": "8fed1cb7-fe17-5bf7-9663-185ec3432c2b",
+    "codigoAmostra": "AQR-20261125-P01-001",
+    "pontoId": "P01",
+    "dataHora": "2026-11-25T08:20:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "poco",
+    "observacoes": "Coleta normal",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 6.9,
+      "turbidez": 0.8,
+      "temperatura": 25.0
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "4b085fc6-f9f1-5b0c-8cb9-e1f0d4a6ec76",
+    "codigoAmostra": "AQR-20261125-P04-001",
+    "pontoId": "P04",
+    "dataHora": "2026-11-25T09:10:00",
     "responsavel": "Ana",
     "tipoAgua": "tratada",
-    "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
-    "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 },
-    "municipioLocalidade": "RN",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.0,
+      "ph": 7.2,
+      "turbidez": 0.6,
+      "temperatura": 26.0
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "26625c21-e142-5a89-95a6-f8c00a9b09f2",
+    "codigoAmostra": "AQR-20261125-P09-001",
+    "pontoId": "P09",
+    "dataHora": "2026-11-25T10:00:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": null,
+      "ph": null,
+      "turbidez": null,
+      "temperatura": null
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "063e37b6-0751-5810-8f7a-61dc4f9ec860",
+    "codigoAmostra": "AQR-20261126-P02-001",
+    "pontoId": "P02",
+    "dataHora": "2026-11-26T08:30:00",
+    "responsavel": "Ana",
+    "tipoAgua": "bruta",
+    "observacoes": "Água turva após chuva",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 7.0,
+      "turbidez": 6.8,
+      "temperatura": 26.5
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "efd56c07-4027-5fa4-afb1-759316535f9b",
+    "codigoAmostra": "AQR-20261126-P05-001",
+    "pontoId": "P05",
+    "dataHora": "2026-11-26T09:40:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 0.9,
+      "ph": 7.4,
+      "turbidez": 0.4,
+      "temperatura": 27.0
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "413dbc3a-4df9-511b-a896-f4abcf41be51",
+    "codigoAmostra": "AQR-20261126-P06-001",
+    "pontoId": "P06",
+    "dataHora": "2026-11-26T10:30:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": null,
+      "ph": null,
+      "turbidez": null,
+      "temperatura": null
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "8d91819b-3ad4-5f63-a516-252b87c92e03",
+    "codigoAmostra": "AQR-20261127-P03-001",
+    "pontoId": "P03",
+    "dataHora": "2026-11-27T08:15:00",
+    "responsavel": "Ana",
+    "tipoAgua": "bruta",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 6.8,
+      "turbidez": 4.6,
+      "temperatura": 25.5
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "69be07fa-28e3-5d29-988a-dc83cbbc859b",
+    "codigoAmostra": "AQR-20261127-P07-001",
+    "pontoId": "P07",
+    "dataHora": "2026-11-27T09:00:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.3,
+      "ph": 7.1,
+      "turbidez": 0.7,
+      "temperatura": 26.2
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "7cc2dd9b-2ded-599e-8026-21fcc6d97f45",
+    "codigoAmostra": "AQR-20261127-P10-001",
+    "pontoId": "P10",
+    "dataHora": "2026-11-27T10:15:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": null,
+      "ph": null,
+      "turbidez": null,
+      "temperatura": null
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "894b0a48-c557-5fdc-ab70-00c79c0a65e5",
+    "codigoAmostra": "AQR-20261128-P04-001",
+    "pontoId": "P04",
+    "dataHora": "2026-11-28T08:40:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.2,
+      "ph": 7.3,
+      "turbidez": 0.5,
+      "temperatura": 25.8
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "3dda1a23-087f-5605-b11c-83564643fc1b",
+    "codigoAmostra": "AQR-20261128-P08-001",
+    "pontoId": "P08",
+    "dataHora": "2026-11-28T09:30:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": null,
+      "ph": null,
+      "turbidez": null,
+      "temperatura": null
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "c017ce91-b5fa-547a-b882-119aedd4cb36",
+    "codigoAmostra": "AQR-20261128-P01-001",
+    "pontoId": "P01",
+    "dataHora": "2026-11-28T11:00:00",
+    "responsavel": "Ana",
+    "tipoAgua": "poco",
+    "observacoes": "Coleta normal, sem odor",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 6.6,
+      "turbidez": 1.1,
+      "temperatura": 25.4
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "d73dd503-06ee-5139-bdc3-6c07b37801e1",
+    "codigoAmostra": "AQR-20261129-P11-001",
+    "pontoId": "P11",
+    "dataHora": "2026-11-29T08:30:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 0.6,
+      "ph": 7.5,
+      "turbidez": 0.9,
+      "temperatura": 24.9
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "829fc6d4-2830-5f8d-b75f-a28cb2b75580",
+    "codigoAmostra": "AQR-20261130-P02-001",
+    "pontoId": "P02",
+    "dataHora": "2026-11-30T08:10:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "bruta",
+    "observacoes": "Coleta após chuva forte",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 7.2,
+      "turbidez": 7.5,
+      "temperatura": 26.8
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "e6bd4c8d-f3e4-5bab-88f7-55b1331dc925",
+    "codigoAmostra": "AQR-20261130-P06-001",
+    "pontoId": "P06",
+    "dataHora": "2026-11-30T09:00:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.0,
+      "ph": 7.0,
+      "turbidez": 0.3,
+      "temperatura": 26.0
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "d90dff9f-2096-5894-9a00-d4c4f6b815bd",
+    "codigoAmostra": "AQR-20261201-P03-001",
+    "pontoId": "P03",
+    "dataHora": "2026-12-01T08:00:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "bruta",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 6.9,
+      "turbidez": 3.1,
+      "temperatura": 24.7
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "89c0bf91-3614-5fa9-9d86-bd073286dea3",
+    "codigoAmostra": "AQR-20261201-P04-001",
+    "pontoId": "P04",
+    "dataHora": "2026-12-01T09:30:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 0.9,
+      "ph": 7.0,
+      "turbidez": 0.7,
+      "temperatura": 25.1
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "d513f402-536c-5019-995b-b5f0c4343062",
+    "codigoAmostra": "AQR-20261201-P09-001",
+    "pontoId": "P09",
+    "dataHora": "2026-12-01T10:45:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.5,
+      "ph": 7.4,
+      "turbidez": 0.4,
+      "temperatura": 26.5
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "7b98f6d5-27de-592a-a160-f8636d6ba88f",
+    "codigoAmostra": "AQR-20261201-P04-002",
+    "pontoId": "P04",
+    "dataHora": "2026-12-01T15:00:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Segunda coleta do dia",
+    "resultados": {
+      "cloroResidual": 0.8,
+      "ph": 7.1,
+      "turbidez": 0.6,
+      "temperatura": 27.4
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "95c6e96e-e08a-523d-9bd6-45cfe9a35b81",
+    "codigoAmostra": "AQR-20261202-P07-001",
+    "pontoId": "P07",
+    "dataHora": "2026-12-02T08:20:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": null,
+      "ph": null,
+      "turbidez": null,
+      "temperatura": null
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "c2f9a666-2cb6-52b5-9256-c1437b88d96e",
+    "codigoAmostra": "AQR-20261202-P10-001",
+    "pontoId": "P10",
+    "dataHora": "2026-12-02T08:50:00",
+    "responsavel": "Ana",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.4,
+      "ph": 7.4,
+      "turbidez": 0.8,
+      "temperatura": 27.9
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "5faa05df-d5d2-5b14-9d53-7d13a78906a5",
+    "codigoAmostra": "AQR-20261202-P11-001",
+    "pontoId": "P11",
+    "dataHora": "2026-12-02T09:40:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.0,
+      "ph": 7.0,
+      "turbidez": 0.6,
+      "temperatura": 26.1
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "1648a4fe-18a7-54ae-9233-a674d5aa6828",
+    "codigoAmostra": "AQR-20261202-P01-001",
+    "pontoId": "P01",
+    "dataHora": "2026-12-02T10:20:00",
+    "responsavel": "Ana",
+    "tipoAgua": "poco",
+    "observacoes": "Coleta normal",
+    "resultados": {
+      "cloroResidual": null,
+      "ph": null,
+      "turbidez": null,
+      "temperatura": null
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "01b844bc-d44e-57d2-9aca-5f8aaf87c9ad",
+    "codigoAmostra": "AQR-20261202-P03-001",
+    "pontoId": "P03",
+    "dataHora": "2026-12-02T11:00:00",
+    "responsavel": "Ana",
+    "tipoAgua": "bruta",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 0.0,
+      "ph": 7.0,
+      "turbidez": 2.8,
+      "temperatura": 26.6
+    },
+    "municipioLocalidade": null,
+    "sistemaAbastecimento": null,
+    "setorAbastecimento": null,
+    "endereco": null
+  },
+  {
+    "idCelular": "907e5733-bf1b-5188-8ef8-fcbe803db057",
+    "codigoAmostra": "AQR-20261202-P05-001",
+    "pontoId": "P05",
+    "dataHora": "2026-12-02T13:30:00",
+    "responsavel": "Carlos",
+    "tipoAgua": "tratada",
+    "observacoes": "Coleta de rotina",
+    "resultados": {
+      "cloroResidual": 1.1,
+      "ph": 7.3,
+      "turbidez": 0.5,
+      "temperatura": 26.9
+    },
+    "municipioLocalidade": null,
     "sistemaAbastecimento": null,
     "setorAbastecimento": null,
     "endereco": null
