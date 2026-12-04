@@ -1,6 +1,6 @@
 # API-CONTRATO: AquaRoutes
 
-Versão 0.2
+Versão 0.3
 
 Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 
@@ -8,6 +8,7 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 
 ## Histórico de versões
 
+- **0.3**: alinhado com os dados de demonstração atuais (conferido em 04/12: id da coleta de exemplo, `idColeta` calculado, totais do painel). Ids de usuário numéricos (`1`, `2`, `3`), `tipoReservatorio` pode ser `null`, códigos de amostra e exemplos reais (sem o `AQR-20261207-P03-001` antigo), histórico no formato `{ codigoAmostra, eventos }` com nome do usuário e valores numéricos, e painel com exemplo real.
 - **0.2**: ajustes para bater com os dados de demonstração (`dados-demo/`): ids de usuário numéricos, e-mail em minúsculas, campos extras em pontos (`codigoPonto`, `tipoReservatorio`, `idColeta`) e em coletas (localização do abastecimento), além da lista oficial de status de ponto.
 - **0.1**: primeira versão do contrato.
 
@@ -43,7 +44,7 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 - **Envia:**
 
 ```json
-{ "email": "ana@aquaroutes.demo", "senha": "senha-de-teste" }
+{ "email": "ana@aquaroutes.demo", "senha": "ana123" }
 ```
 
 - **Recebe:**
@@ -51,11 +52,13 @@ Base das rotas: `http://localhost:3000/api`. Todos os dados são em JSON.
 ```json
 {
   "token": "eyJhbGciOi...",
-  "usuario": { "id": "1", "nome": "Ana", "perfil": "funcionario" }
+  "usuario": { "id": 1, "nome": "Ana", "perfil": "funcionario" }
 }
 ```
 
+- **id:** número inteiro, sequencial, igual ao `id` do banco.
 - **Valores de `perfil`:** `funcionario` ou `gestor`.
+- **E-mail:** o servidor converte para minúsculas antes de buscar.
 
 ---
 
@@ -69,23 +72,31 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 {
   "id": "3",
   "codigoPonto": "P03",
-  "nome": "Rio Apodi",
+  "nome": "Rio Piranhas",
   "tipoReservatorio": "Rio",
-  "latitude": -4.992896,
-  "longitude": -37.128732,
+  "latitude": -5.72161,
+  "longitude": -36.907307,
   "tipoAgua": "bruta",
-  "referencia": "Ao lado da igreja",
+  "referencia": "ponto de coleta de água bruta.",
   "status": "pendente",
-  "idColeta": null
+  "idColeta": "01b844bc-d44e-57d2-9aca-5f8aaf87c9ad"
 }
 ```
 
-- **id:** identificador interno do ponto (texto).
-- **codigoPonto:** código curto do ponto (ex.: `P03`). Pode vir vazio (`""`) enquanto não for definido.
-- **tipoReservatorio:** texto livre com o tipo do local (ex.: `Rio`, `Acude`, `Escola`, `Poco`, `Reservatorio`).
+- **id:** identificador interno do ponto. É devolvido como texto, mesmo que o banco guarde número.
+- **codigoPonto:** código curto do ponto (`P01` a `P11` nos dados demo). Pode ser `null` enquanto não for definido.
+- **tipoReservatorio:** texto livre com o tipo do local (ex.: `Rio`, `Acude`, `Escola`). Pode ser `null` quando não se aplica (ex.: poço sem reservatório identificado).
 - **tipoAgua:** `tratada`, `bruta` ou `poco`.
-- **status:** `pendente`, `visitado_hoje` ou `atrasado`.
-- **idColeta:** id da última coleta feita nesse ponto, ou `null` se ainda não houve coleta.
+- **status:** `pendente`, `visitado_hoje` ou `atrasado`. Ver regra abaixo.
+- **idColeta:** `idCelular` da última coleta feita nesse ponto, ou `null` se ainda não houve coleta. É calculado pelo servidor, não é guardado no ponto (por isso não aparece em `pontos.json`).
+
+### Regra do status
+
+O status é calculado a partir da última coleta do ponto, em relação ao dia atual:
+
+- `visitado_hoje`: a última coleta foi hoje.
+- `atrasado`: a última coleta foi há mais de 3 dias.
+- `pendente`: qualquer outro caso, inclusive ponto sem coleta.
 
 ### GET /api/pontos
 
@@ -98,6 +109,7 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 - **Precisa de token:** sim
 - **Envia:** `id` do ponto na URL (ex.: `3`)
 - **Recebe:** um ponto, no formato acima
+- **Erro:** `PONTO_NAO_EXISTE` (404) se o ponto não existir
 
 ### POST /api/pontos
 
@@ -106,16 +118,16 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 
 ```json
 {
-  "nome": "Novo ponto",
+  "nome": "Escola Exemplo",
   "tipoReservatorio": "Escola",
   "tipoAgua": "tratada",
-  "latitude": -12.98,
-  "longitude": -38.50,
-  "referencia": "Ao lado da escola"
+  "latitude": -5.80,
+  "longitude": -35.20,
+  "referencia": "Ao lado da quadra"
 }
 ```
 
-- **Recebe:** o ponto criado, com `id` gerado pelo servidor, no formato de ponto acima (`status` começa como `pendente`).
+- **Recebe:** o ponto criado, com `id` gerado pelo servidor, no formato de ponto acima. `status` começa como `pendente`, e `codigoPonto` começa como `null` até ser definido.
 
 ### GET /api/pontos/:id/coletas
 
@@ -131,26 +143,28 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 
 ```json
 {
-  "id": 1,
-  "idCelular": "b1c2d3e4-0000-4000-8000-000000000001",
-  "codigoAmostra": "AQR-20261207-P03-001",
+  "id": 24,
+  "idCelular": "01b844bc-d44e-57d2-9aca-5f8aaf87c9ad",
+  "codigoAmostra": "AQR-20261202-P03-001",
   "pontoId": "P03",
-  "dataHora": "2026-12-07T09:30:00",
+  "dataHora": "2026-12-02T11:00:00",
   "responsavel": "Ana",
-  "tipoAgua": "tratada",
-  "observacoes": "Coleta de rotina (DEMONSTRATIVO)",
-  "resultados": { "cloroResidual": 1.2, "ph": 7.1, "turbidez": 0.8, "temperatura": 26 },
-  "municipioLocalidade": "RN",
+  "tipoAgua": "bruta",
+  "observacoes": "Coleta de rotina",
+  "resultados": { "cloroResidual": 0.0, "ph": 7.0, "turbidez": 2.8, "temperatura": 26.6 },
+  "municipioLocalidade": null,
   "sistemaAbastecimento": null,
   "setorAbastecimento": null,
   "endereco": null
 }
 ```
 
-- **id:** identificador interno da coleta, gerado pelo servidor (ausente na requisição de criação).
+- **id:** identificador interno da coleta, gerado pelo banco. Nos dados demo, depende da ordem de carga (`AQR-20261202-P03-001` recebe 24 se a carga seguir o `coletas.json`).
+- **idCelular:** UUID gerado pelo celular no momento da coleta. Garante que a mesma coleta não seja gravada duas vezes.
 - **pontoId:** `codigoPonto` do ponto onde a coleta foi feita (ex.: `P03`).
-- **codigoAmostra:** código gerado no formato `AQR-AAAAMMDD-PXX-NNN`.
+- **codigoAmostra:** código gerado pelo servidor, no formato `AQR-AAAAMMDD-PXX-NNN` (data da coleta, código do ponto e sequência do dia).
 - **responsavel:** nome do usuário logado, preenchido pelo servidor.
+- **resultados:** valores medidos. Cada campo pode ser `null` enquanto a análise não foi informada (amostra pendente).
 - **municipioLocalidade, sistemaAbastecimento, setorAbastecimento, endereco** (opcional): dados de localização do abastecimento. Podem vir `null`.
 
 ### POST /api/coletas
@@ -162,10 +176,10 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 {
   "idCelular": "b1c2d3e4-0000-4000-8000-000000000002",
   "pontoId": "P03",
-  "dataHora": "2026-12-07T10:15:00",
-  "tipoAgua": "tratada",
+  "dataHora": "2026-12-03T10:15:00",
+  "tipoAgua": "bruta",
   "observacoes": "",
-  "resultados": { "cloroResidual": 1.0, "ph": 7.0, "turbidez": 0.5, "temperatura": 25 }
+  "resultados": { "cloroResidual": 0.0, "ph": 7.0, "turbidez": 0.5, "temperatura": 25 }
 }
 ```
 
@@ -178,26 +192,29 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 ### GET /api/amostras/:codigo
 
 - **Precisa de token:** sim
-- **Envia:** `codigo` da amostra na URL (ex.: `AQR-20261207-P03-001`)
+- **Envia:** `codigo` da amostra na URL (ex.: `AQR-20261202-P03-001`)
 - **Recebe:** a ficha da amostra, no formato de coleta descrito acima
+- **Erro:** `AMOSTRA_NAO_EXISTE` (404) se o código não existir
 
 ### GET /api/amostras/:codigo/historico
 
 - **Precisa de token:** sim
-- **Envia:** `codigo` da amostra na URL (ex.: `AQR-20261207-P03-001`)
-- **Recebe:** a linha do tempo da amostra
+- **Envia:** `codigo` da amostra na URL (ex.: `AQR-20261202-P03-001`)
+- **Recebe:** a linha do tempo da amostra, em ordem cronológica
 
 ```json
 {
-  "codigoAmostra": "AQR-20261207-P03-001",
+  "codigoAmostra": "AQR-20261202-P03-001",
   "eventos": [
-    { "dataHora": "2026-12-07T09:30:00", "usuario": "Ana", "acao": "Coleta registrada", "campo": null, "valorAnterior": null, "valorNovo": null },
-    { "dataHora": "2026-12-07T15:10:00", "usuario": "Ana", "acao": "Resultado de pH informado", "campo": "ph", "valorAnterior": null, "valorNovo": 7.1 }
+    { "dataHora": "2026-12-02T11:00:00", "usuario": "Ana", "acao": "Coleta registrada", "campo": null, "valorAnterior": null, "valorNovo": null },
+    { "dataHora": "2026-12-02T11:10:00", "usuario": "Ana", "acao": "Resultado de pH informado", "campo": "ph", "valorAnterior": null, "valorNovo": 7.0 }
   ]
 }
 ```
 
-- **usuario:** nome de quem fez a ação (o servidor converte `usuarioId` para nome).
+- **usuario:** nome de quem fez a ação. O servidor converte o `usuarioId` guardado para o nome.
+- **valorAnterior e valorNovo:** número para pH, cloro, turbidez e temperatura; texto para observações. `null` quando não se aplica (ex.: primeiro resultado informado).
+- **Ações usadas:** `Coleta registrada`, `Resultado de pH informado`, `Resultado de cloro residual informado`, `Resultado de turbidez informado`, `Resultado de temperatura informado`, `Resultado de <campo> corrigido`, `Observação corrigida`, `Amostra enviada ao laboratório`, `Alerta de turbidez alta registrado`.
 
 ---
 
@@ -214,10 +231,10 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
     {
       "idCelular": "b1c2d3e4-0000-4000-8000-000000000004",
       "pontoId": "P03",
-      "dataHora": "2026-12-07T11:00:00",
-      "tipoAgua": "tratada",
+      "dataHora": "2026-12-03T11:00:00",
+      "tipoAgua": "bruta",
       "observacoes": "",
-      "resultados": { "cloroResidual": 0.9, "ph": 7.2, "turbidez": 0.4, "temperatura": 24 }
+      "resultados": { "cloroResidual": 0.0, "ph": 7.2, "turbidez": 0.4, "temperatura": 24 }
     }
   ]
 }
@@ -249,21 +266,24 @@ Um ponto é um local de coleta (reservatório, rio, poço, escola etc.).
 
 - **Precisa de token:** sim, perfil gestor
 - **Envia:** nada
-- **Recebe:**
+- **Recebe:** totais e listas para os cartões, gráficos e pendências. Os valores abaixo são um exemplo com os dados demo (04/12). `realizadas` = coletas com resultado informado; `pendentes` = coletas aguardando resultado.
 
 ```json
 {
-  "realizadas": 14,
-  "pendentes": 3,
-  "pontosAtivos": 10,
+  "realizadas": 19,
+  "pendentes": 6,
+  "pontosAtivos": 11,
   "porDia": [
-    { "data": "2026-12-07", "realizadas": 2, "pendentes": 1 }
+    { "data": "2026-12-02", "realizadas": 4, "pendentes": 2 }
   ],
   "pendencias": [
-    { "pontoId": "P03", "nome": "Reservatório Exemplo 03 (DEMONSTRATIVO)", "diasSemColeta": 6 }
+    { "pontoId": "P02", "nome": "Rio Apodi", "diasSemColeta": 4 }
   ]
 }
 ```
+
+- **pontosAtivos:** total de pontos cadastrados.
+- **diasSemColeta:** dias entre a última coleta e hoje. `null` para ponto que nunca teve coleta.
 
 ---
 
@@ -314,5 +334,3 @@ Qualquer erro, em qualquer rota, devolve o mesmo formato:
 **Observação:** na sincronização, as coletas recusadas aparecem na lista `recusadas`, com o campo `motivo` usando os mesmos códigos desta tabela (ex.: `PONTO_NAO_EXISTE`). Não há erro HTTP para cada coleta individual.
 
 **Detalhes técnicos:** o servidor registra o erro completo no terminal, para quem desenvolve. A tela recebe apenas o `codigo` e a `erro`.
-
-
