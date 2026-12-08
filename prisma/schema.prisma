@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Usuario {
+  id        Int         @id @default(autoincrement())
+  nome      String
+  email     String      @unique
+  senhaHash String      @map("senha_hash")
+  perfil    String
+  coletas   Coleta[]
+  historico Historico[]
+
+  @@map("usuarios")
+}
+
+model Ponto {
+  id               Int      @id
+  codigoPonto      String?  @unique @map("codigo_ponto")
+  nome             String
+  tipoReservatorio String?  @map("tipo_reservatorio")
+  tipoAgua         String   @map("tipo_agua")
+  latitude         Decimal  @db.Decimal(10, 7)
+  longitude        Decimal  @db.Decimal(10, 7)
+  referencia       String?
+  status           String   @default("pendente")
+  coletas          Coleta[]
+
+  @@map("pontos")
+}
+
+model Coleta {
+  id                   Int         @id @default(autoincrement())
+  idCelular            String      @unique @map("id_celular") @db.Uuid
+  codigoAmostra        String      @unique @map("codigo_amostra")
+  pontoCodigo          String      @map("ponto_codigo")
+  usuarioId            Int         @map("usuario_id")
+  dataHora             DateTime    @map("data_hora") @db.Timestamp(6)
+  tipoAgua             String      @map("tipo_agua")
+  observacoes          String?
+  cloroResidual        Decimal?    @map("cloro_residual") @db.Decimal(6, 2)
+  ph                   Decimal?    @db.Decimal(4, 2)
+  turbidez             Decimal?    @db.Decimal(8, 2)
+  temperatura          Decimal?    @db.Decimal(5, 2)
+  municipioLocalidade  String?     @map("municipio_localidade")
+  sistemaAbastecimento String?     @map("sistema_abastecimento")
+  setorAbastecimento   String?     @map("setor_abastecimento")
+  endereco             String?
+  ponto                Ponto       @relation(fields: [pontoCodigo], references: [codigoPonto], onDelete: NoAction, onUpdate: NoAction)
+  usuario              Usuario     @relation(fields: [usuarioId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  historico            Historico[]
+
+  @@index([pontoCodigo, dataHora], map: "idx_coletas_ponto")
+  @@map("coletas")
+}
+
+model Historico {
+  id            Int      @id @default(autoincrement())
+  codigoAmostra String   @map("codigo_amostra")
+  dataHora      DateTime @map("data_hora") @db.Timestamp(6)
+  usuarioId     Int      @map("usuario_id")
+  acao          String
+  campo         String?
+  valorAnterior String?  @map("valor_anterior")
+  valorNovo     String?  @map("valor_novo")
+  coleta        Coleta   @relation(fields: [codigoAmostra], references: [codigoAmostra], onDelete: NoAction, onUpdate: NoAction)
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([codigoAmostra, dataHora], map: "idx_historico_amostra")
+  @@map("historico")
+}
