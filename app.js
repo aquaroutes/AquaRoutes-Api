@@ -14,9 +14,13 @@ app.get("/", (req, res) => {
 app.get("/api/saude", (req, res) => {
   res.json({ ok: true });
 });
+
+const authRoutes = require("./routes/auth.routes");
+app.use("/api/auth", authRoutes);
+
 // Depois de todas as rotas⚠️
 app.use(rotaNaoExiste);
 
-// Por último:
+
 app.use(erroGeral);
 module.exports = app;
