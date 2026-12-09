@@ -15,7 +15,7 @@ app.get("/api/saude", (req, res) => {
   res.json({ ok: true });
 });
 
-const authRoutes = require("./routes/auth.routes");
+const authRoutes = require("./src/routes/auth.routes");
 app.use("/api/auth", authRoutes);
 
 // Depois de todas as rotas⚠️
