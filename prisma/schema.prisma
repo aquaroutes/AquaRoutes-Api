@@ -21,7 +21,7 @@ model Usuario {
 }
 
 model Ponto {
-  id               Int      @id
+  id               Int      @id @default(autoincrement())
   codigoPonto      String?  @unique @map("codigo_ponto")
   nome             String
   tipoReservatorio String?  @map("tipo_reservatorio")
