@@ -1,30 +1,37 @@
-function rotaNaoExiste(req, res) {
-  res.status(404).json({
-    codigo: 'ROTA_NAO_EXISTE',
-    erro: 'Rota não encontrada.',
-  });
-}
+const { Prisma } = require("@prisma/client");
 
-// Erro inesperado: 
-function erroGeral(err, req, res, next) {
-  console.error(err);
-
-  if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({
-      codigo: 'CORPO_INVALIDO',
-      erro: 'Não foi possível ler os dados enviados.',
-    });
-  }
-
-  res.status(500).json({
-    codigo: 'ERRO_INTERNO',
-    erro: 'Algo deu errado. Tente novamente.',
-  });
-}
-
-// Auxiliar para as rotas enviarem erros no mesmo formato
+// Responde sempre no formato { codigo, erro }
 function enviarErro(res, status, codigo, erro) {
   return res.status(status).json({ codigo, erro });
+}
+
+function rotaNaoExiste(req, res) {
+  return enviarErro(res, 404, "ROTA_NAO_EXISTE", "Rota não encontrada.");
+}
+
+//pega qualquer erro que não foi tratado antes
+function erroGeral(err, req, res, next) {
+  console.error(err); 
+
+  // Se a resposta já começou a sair, não dá para responder de novo
+  if (res.headersSent) return next(err);
+
+  // JSON malformado no corpo da requisição
+  if (err.type === "entity.parse.failed") {
+    return enviarErro(res, 400, "CORPO_INVALIDO", "Não foi possível ler os dados enviados.");
+  }
+
+  // Token que passou sem o middleware auth (rede de segurança)
+  if (err.name === "JsonWebTokenError" || err.name === "TokenExpiredError") {
+    return enviarErro(res, 401, "TOKEN_INVALIDO", "Sessão expirada. Entre novamente.");
+  }
+
+  // Erro conhecido do Prisma: chave estrangeira não encontrada
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2003") {
+    return enviarErro(res, 404, "PONTO_NAO_EXISTE", "O ponto informado não existe.");
+  }
+
+  return enviarErro(res, 500, "ERRO_INTERNO", "Algo deu errado. Tente novamente.");
 }
 
 module.exports = { rotaNaoExiste, erroGeral, enviarErro };
