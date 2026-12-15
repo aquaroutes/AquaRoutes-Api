@@ -1,5 +1,14 @@
 const { Prisma } = require("@prisma/client");
 
+// Erro que a própria API prevê, como esquecer um campo obrigatório.
+// Carrega o status HTTP, o código do contrato e a mensagem para a tela.
+class ErroApi extends Error {
+  constructor(status, codigo, mensagem) {
+    super(mensagem);
+    this.status = status;
+    this.codigo = codigo;
+  }
+}
 // Responde sempre no formato { codigo, erro }
 function enviarErro(res, status, codigo, erro) {
   return res.status(status).json({ codigo, erro });
@@ -34,4 +43,4 @@ function erroGeral(err, req, res, next) {
   return enviarErro(res, 500, "ERRO_INTERNO", "Algo deu errado. Tente novamente.");
 }
 
-module.exports = { rotaNaoExiste, erroGeral, enviarErro };
+module.exports = { ErroApi, rotaNaoExiste, erroGeral, enviarErro };
