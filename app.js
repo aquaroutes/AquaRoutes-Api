@@ -4,7 +4,19 @@ const { rotaNaoExiste, erroGeral } = require("./src/middlewares/erros");
 
 const app = express();
 
-app.use(cors());
+const origensPermitidas = (process.env.CORS_ORIGENS || "http://localhost:5173")
+  .split(",")
+  .map((origem) => origem.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origem, callback) {
+      if (!origem || origensPermitidas.includes(origem)) return callback(null, true);
+      return callback(null, false);
+    },
+  }),
+);
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -17,6 +29,9 @@ app.get("/api/saude", (req, res) => {
 
 const authRoutes = require("./src/routes/auth.routes");
 app.use("/api/auth", authRoutes);
+
+const painelRoutes = require("./src/routes/painel.routes");
+app.use("/api/painel", painelRoutes);
 
 // Depois de todas as rotas⚠️
 app.use(rotaNaoExiste);
