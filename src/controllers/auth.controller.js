@@ -3,24 +3,19 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const prisma = require("../database/prisma");
 
+const { corpoDaRequisicao, email, texto } = require("../middlewares/validacao");
+const { usuarioPublico } = require("../utils/usuario");
+
 async function login(req, res, next) {
   try {
-    const { email, senha } = req.body;
-
-    if (!email) {
-      return res
-        .status(400)
-        .json({ codigo: "CAMPO_OBRIGATORIO", erro: "Preencha o campo email." });
-    }
-    if (!senha) {
-      return res
-        .status(400)
-        .json({ codigo: "CAMPO_OBRIGATORIO", erro: "Preencha o campo senha." });
-    }
+    const corpo = corpoDaRequisicao(req);
+    const emailLimpo = email(corpo);
+    // Senha sem aparar espaços; limite evita senhas gigantes no bcrypt
+    const senha = texto(corpo, "senha", { max: 128, aparar: false });
 
     // Mesmo tratamento do seed: e-mail sempre em minúsculas
     const usuario = await prisma.usuario.findUnique({
-      where: { email: email.toLowerCase() },
+      where: { email: emailLimpo },
     });
 
     // Confere a senha só se o usuário existir
@@ -39,10 +34,8 @@ async function login(req, res, next) {
       { expiresIn: "8h" },
     );
 
-    res.json({
-      token,
-      usuario: { id: usuario.id, nome: usuario.nome, perfil: usuario.perfil },
-    });
+    // senhaHash nunca sai nesta resposta: usuarioPublico devolve só id, nome e perfil
+    res.json({ token, usuario: usuarioPublico(usuario) });
   } catch (e) {
     next(e);
   }
